@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block title %}Page Not Found - dared-evil.dev{% endblock %}
+
+{% block head %}
+<style>
+  .error-box {
+    max-width: 480px;
+    margin: 4rem auto;
+    text-align: center;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 2.5rem 1.75rem;
+  }
+  .error-code {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 0.5rem;
+  }
+  .error-box h1 {
+    font-size: 1.35rem;
+    margin-bottom: 0.6rem;
+  }
+  .error-box p {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="error-box">
+  <div class="error-code">404</div>
+  <h1>Page not found</h1>
+  <p>That page or route does not exist on dared-evil.dev.</p>
+  <a class="btn" href="{{ url_for('home') }}">Back to Hub</a>
+</div>
+{% endblock %}
