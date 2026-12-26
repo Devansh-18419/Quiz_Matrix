@@ -1,0 +1,97 @@
+{% extends "layout.html" %}
+
+{% block title %}Hub - dared-evil.dev{% endblock %}
+
+{% block head %}
+<style>
+  .hub-header {
+    margin-bottom: 2rem;
+  }
+  .hub-header h1 {
+    font-size: 1.75rem;
+    margin-bottom: 0.35rem;
+  }
+  .hub-header p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: #38bdf8;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .card h2 {
+    font-size: 1.2rem;
+  }
+  .badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: #0284c7;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .badge.soon {
+    background: #475569;
+  }
+  .card p {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+  }
+  .card-link {
+    color: #38bdf8;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="hub-header">
+  <h1>Welcome, {{ user }}</h1>
+  <p>Select a tool or sub-site under dared-evil.dev.</p>
+</div>
+
+<div class="grid">
+  {% for site in sites %}
+  <a class="card" href="{{ site.url }}">
+    <div>
+      <div class="card-top">
+        <h2>{{ site.name }}</h2>
+        <span class="badge {% if site.badge != 'Live' %}soon{% endif %}">{{ site.badge }}</span>
+      </div>
+      <p>{{ site.description }}</p>
+    </div>
+    <span class="card-link">Open &rarr;</span>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}
