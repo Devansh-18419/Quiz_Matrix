@@ -1,5 +1,6 @@
 Flask
 cs50
+psycopg[binary]
 requests
 resend
 beautifulsoup4
