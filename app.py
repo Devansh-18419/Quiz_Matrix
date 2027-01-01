@@ -5,8 +5,6 @@ import resend
 
 load_dotenv(override=True)
 
-c2d3beb (Move quiz static and template assets into quiz folder and modify app.py)
-
 resend.api_key = os.getenv("RESEND_API_KEY")
 print("--> LOADED KEY PREFIX:", str(resend.api_key)[:6])
 
