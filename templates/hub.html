@@ -14,11 +14,75 @@
   .hub-header p {
     color: #94a3b8;
     font-size: 0.95rem;
+{% block title %}dared-evil.dev — Tools, Games & Experiments{% endblock %}
+
+{% block head %}
+<style>
+  .hero {
+    text-align: center;
+    padding: 3.5rem 1.25rem 2.75rem;
+    margin-bottom: 2.5rem;
+    background: radial-gradient(circle at top, rgba(56, 189, 248, 0.14), transparent 65%);
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+  }
+  .hero-pill {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 1.1rem;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem;
+  }
+  .hero h1 span {
+    color: #38bdf8;
+  }
+  .hero p {
+    max-width: 580px;
+    margin: 0 auto 1.75rem;
+    color: #94a3b8;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1.25rem;
+    gap: 1rem;
+  }
+  .section-head h2 {
+    font-size: 1.35rem;
+  }
+  .section-head span {
+    color: #64748b;
+    font-size: 0.88rem;
   }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 1.25rem;
+<<<<<<< HEAD
+=======
+    margin-bottom: 2.5rem;
+>>>>>>> c2d3beb (Move quiz static and template assets into quiz folder and modify app.py)
   }
   .card {
     display: flex;
@@ -26,6 +90,7 @@
     justify-content: space-between;
     background: #1e293b;
     border: 1px solid #334155;
+<<<<<<< HEAD
     border-radius: 12px;
     padding: 1.5rem;
     text-decoration: none;
@@ -35,6 +100,18 @@
   .card:hover {
     transform: translateY(-2px);
     border-color: #38bdf8;
+=======
+    border-radius: 14px;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: #38bdf8;
+    box-shadow: 0 10px 24px rgba(2, 6, 23, 0.45);
+>>>>>>> c2d3beb (Move quiz static and template assets into quiz folder and modify app.py)
   }
   .card-top {
     display: flex;
@@ -43,6 +120,7 @@
     gap: 0.75rem;
     margin-bottom: 0.75rem;
   }
+<<<<<<< HEAD
   .card h2 {
     font-size: 1.2rem;
   }
@@ -50,10 +128,20 @@
     font-size: 0.7rem;
     font-weight: 600;
     padding: 0.2rem 0.55rem;
+=======
+  .card h3 {
+    font-size: 1.18rem;
+  }
+  .badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.22rem 0.6rem;
+>>>>>>> c2d3beb (Move quiz static and template assets into quiz folder and modify app.py)
     border-radius: 999px;
     background: #0284c7;
     color: #ffffff;
     text-transform: uppercase;
+<<<<<<< HEAD
     letter-spacing: 0.04em;
     white-space: nowrap;
   }
@@ -70,11 +158,57 @@
     color: #38bdf8;
     font-weight: 600;
     font-size: 0.9rem;
+=======
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .badge.soon {
+    background: #334155;
+    color: #cbd5e1;
+  }
+  .card p {
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-bottom: 1.35rem;
+  }
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #38bdf8;
+  }
+  .card.is-soon .card-footer {
+    color: #94a3b8;
+  }
+  .info-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+  }
+  .info-item strong {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+    color: #f8fafc;
+  }
+  .info-item span {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    line-height: 1.45;
+>>>>>>> c2d3beb (Move quiz static and template assets into quiz folder and modify app.py)
   }
 </style>
 {% endblock %}
 
 {% block body %}
+<<<<<<< HEAD
 <div class="hub-header">
   <h1>Welcome, {{ user }}</h1>
   <p>Select a tool or sub-site under dared-evil.dev.</p>
@@ -86,12 +220,71 @@
     <div>
       <div class="card-top">
         <h2>{{ site.name }}</h2>
+=======
+<section class="hero">
+  <div class="hero-pill">Hub &amp; Projects</div>
+  {% if user %}
+    <h1>Welcome back, <span>{{ user.username }}</span></h1>
+    <p>Jump straight into any live app or experiment running under dared-evil.dev.</p>
+  {% else %}
+    <h1>One hub for <span>tools, games &amp; experiments</span></h1>
+    <p>Explore everything on dared-evil.dev right away—no account needed to browse. Sign in only when a tool needs to save your work.</p>
+  {% endif %}
+
+  <div class="hero-actions">
+    <a class="btn" href="{{ url_for('quiz.home') }}">Launch Quiz Matrix</a>
+    {% if not user %}
+      <a class="btn btn-secondary" href="#sites">Browse All Sites</a>
+    {% else %}
+      <a class="btn btn-secondary" href="{{ url_for('me') }}">Your Profile</a>
+    {% endif %}
+  </div>
+</section>
+
+<div id="sites" class="section-head">
+  <h2>Directory</h2>
+  <span>{{ sites | length }} projects listed</span>
+</div>
+
+<section class="grid">
+  {% for site in sites %}
+  <a class="card {% if site.badge != 'Live' %}is-soon{% endif %}" href="{{ site.url }}">
+    <div>
+      <div class="card-top">
+        <h3>{{ site.name }}</h3>
+>>>>>>> c2d3beb (Move quiz static and template assets into quiz folder and modify app.py)
         <span class="badge {% if site.badge != 'Live' %}soon{% endif %}">{{ site.badge }}</span>
       </div>
       <p>{{ site.description }}</p>
     </div>
+<<<<<<< HEAD
     <span class="card-link">Open &rarr;</span>
   </a>
   {% endfor %}
 </div>
 {% endblock %}
+=======
+    <div class="card-footer">
+      <span>{% if site.badge == 'Live' %}Open app{% else %}Preview{% endif %}</span>
+      <span>&rarr;</span>
+    </div>
+  </a>
+  {% endfor %}
+</section>
+
+<section class="info-strip">
+  <div class="info-item">
+    <strong>Guest-friendly</strong>
+    <span>Browse the hub and launch tools without creating an account first.</span>
+  </div>
+  <div class="info-item">
+    <strong>Modular by design</strong>
+    <span>Each sub-site runs independently and can bring its own database if it needs one.</span>
+  </div>
+  <div class="info-item">
+    <strong>Growing steadily</strong>
+    <span>New mini-games and utilities drop into this directory as they go live.</span>
+  </div>
+</section>
+{% endblock %}
+>>>>>>> c2d3beb (Move quiz static and template assets into quiz folder and modify app.py)

@@ -1,0 +1,135 @@
+{% extends "layout.html" %}
+
+{% block title %}Developer - dared-evil.dev{% endblock %}
+
+{% block head %}
+<style>
+  .dev-card {
+    max-width: 680px;
+    margin: 2.5rem auto;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 2rem;
+  }
+  .dev-header {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    margin-bottom: 1.5rem;
+  }
+  .dev-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #0284c7;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .dev-header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.2rem;
+  }
+  .dev-subtitle {
+    color: #94a3b8;
+    font-size: 0.92rem;
+  }
+  .dev-section {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #334155;
+  }
+  .dev-section h2 {
+    font-size: 1.05rem;
+    color: #38bdf8;
+    margin-bottom: 0.6rem;
+  }
+  .dev-section p {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .dev-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.85rem;
+    margin-top: 0.75rem;
+  }
+  .dev-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+  }
+  .dev-item strong {
+    display: block;
+    font-size: 0.82rem;
+    color: #94a3b8;
+    margin-bottom: 0.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .dev-item span, .dev-item a {
+    font-size: 0.95rem;
+    color: #f8fafc;
+    text-decoration: none;
+  }
+  .dev-item a:hover {
+    color: #38bdf8;
+  }
+  .dev-actions {
+    margin-top: 1.75rem;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="dev-card">
+  <div class="dev-header">
+    <div class="dev-avatar">D</div>
+    <div>
+      <h1>Devansh</h1>
+      <p class="dev-subtitle">Creator &amp; Developer of dared-evil.dev</p>
+    </div>
+  </div>
+
+  <div class="dev-section">
+    <h2>About This Hub</h2>
+    <p>
+      dared-evil.dev is a lightweight central hub built with Flask to bring together
+      multiple web tools, mini-games, and experiments under one domain.
+    </p>
+  </div>
+
+  <div class="dev-section">
+    <h2>Details</h2>
+    <div class="dev-grid">
+      <div class="dev-item">
+        <strong>Domain</strong>
+        <span>dared-evil.dev</span>
+      </div>
+      <div class="dev-item">
+        <strong>Stack</strong>
+        <span>Python, Flask, HTML/CSS</span>
+      </div>
+      <div class="dev-item">
+        <strong>Hosting</strong>
+        <span>Render</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dev-actions">
+    <a class="btn" href="{{ url_for('home') }}">Back to Hub</a>
+    <a class="btn btn-secondary" href="{{ url_for('contact') }}">Contact</a>
+  </div>
+</div>
+{% endblock %}
