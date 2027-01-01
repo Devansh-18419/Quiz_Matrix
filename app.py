@@ -4,15 +4,8 @@ import requests
 import resend
 
 load_dotenv(override=True)
-<<<<<<< HEAD
-=======
-from dotenv import load_dotenv
-import os
-import requests
-import resend
 
-load_dotenv(override=True)
->>>>>>> c2d3beb (Move quiz static and template assets into quiz folder and modify app.py)
+c2d3beb (Move quiz static and template assets into quiz folder and modify app.py)
 
 resend.api_key = os.getenv("RESEND_API_KEY")
 print("--> LOADED KEY PREFIX:", str(resend.api_key)[:6])
@@ -24,8 +17,6 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from helpers import login_required, error, validate
 from quiz.routes import quiz_bp
 
-<<<<<<< HEAD
-# Configure Application
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "EFGBVMU_LFZ_gps_mpdbm_qspkfdu")
 
@@ -241,7 +232,7 @@ if db_url:
                                                                                                                                             return rows[0]
 
 
-                                                                                                                                            @app.errorhandler(400)
+@app.errorhandler(400)
 def bad_request(e):
     return render_template("400.html", err=str(e)), 400
 
@@ -249,9 +240,9 @@ def bad_request(e):
 @app.route("/developer")
 def developer():
     return render_template("developer.html")
-    @app.route("/")                                                                                                                             
-    def home():
-                                                                                                                                                        
+
+                                                                                                                                                @app.route("/")                                                                                                                             
+                                                                                                                                                def home():
                                                                                                                                                         user = current_user()
                                                                                                                                                                 sites = [
                                                                                                                                                                         {
